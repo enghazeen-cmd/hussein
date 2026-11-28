@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>ليفل المواسير</title>
+<style>
+:root{
+  --bg:#e9eef1;--card:#fff;--ink:#102028;--mute:#56666f;--line:#d3dce1;
+  --acc:#0a5d75;--accink:#fff;--staff:#c4281c;--th:#dbe7ec;--hl:#fff4cf;--sh:0 1px 2px rgba(8,40,55,.08),0 8px 20px rgba(8,40,55,.08);
+  --ok:#14653a;--okbg:#d9f2e3;--warn:#8a4b04;--warnbg:#fdebc8;--bad:#a61b1b;--badbg:#fbdada;
+  color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e171c;--card:#16232a;--ink:#e6eef2;--mute:#97a9b2;--line:#2a3b44;
+    --acc:#4fb6d3;--accink:#06222b;--staff:#ff6a5c;--th:#1f323b;--hl:#3a3414;--sh:0 1px 2px rgba(0,0,0,.4);
+    --ok:#7fe0a6;--okbg:#12361f;--warn:#f3c36b;--warnbg:#3b2c0d;--bad:#ff9a9a;--badbg:#401717;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e171c;--card:#16232a;--ink:#e6eef2;--mute:#97a9b2;--line:#2a3b44;
+  --acc:#4fb6d3;--accink:#06222b;--staff:#ff6a5c;--th:#1f323b;--hl:#3a3414;--sh:0 1px 2px rgba(0,0,0,.4);
+  --ok:#7fe0a6;--okbg:#12361f;--warn:#f3c36b;--warnbg:#3b2c0d;--bad:#ff9a9a;--badbg:#401717;color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Roboto,"Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.6}
+.hero{background:linear-gradient(145deg,#0b7a99 0%,#0a5d75 45%,#0a3345 100%);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 34px;border-radius:0 0 28px 28px}
+.hb{display:flex;align-items:center;gap:12px;max-width:680px;margin:0 auto}
+.hb h1{font-size:23px;font-weight:800;margin:0;line-height:1.2}
+.hb p{margin:2px 0 0;font-size:13.5px;opacity:.82}
+.hi{max-width:680px;margin:16px auto 0;display:flex;align-items:baseline;gap:8px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 16px}
+.hi span{font-size:14px;opacity:.85;flex:1}
+.hi b{font-size:32px;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.wrap{max-width:680px;margin:-16px auto 0;padding:0 14px 40px;position:relative}
+section{background:var(--card);border-radius:18px;padding:16px 14px;margin-bottom:12px;box-shadow:var(--sh)}
+h2{display:flex;align-items:center;font-size:16.5px;font-weight:700;margin:0 0 12px}
+h2 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--accink);font-size:14px;margin-inline-end:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
+input,select{width:100%;min-height:50px;padding:6px 10px;font:inherit;font-size:19px;font-weight:600;color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:12px;direction:ltr;text-align:center}
+select{direction:rtl;text-align-last:center}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--acc);font-weight:700;padding:6px 0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.k{background:var(--bg);border-radius:12px;padding:8px 12px}
+.k span{display:block;font-size:12.5px;color:var(--mute)}
+.k b{font-size:20px;font-weight:800;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+.k small{font-size:13px;color:var(--mute);font-weight:500}
+.k.main b{color:var(--staff);font-size:24px}
+.msg{padding:9px 12px;border-radius:12px;font-size:14px;margin:8px 0}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
+.empty{color:var(--mute);font-size:14.5px;margin:0}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:300px;font-variant-numeric:tabular-nums}
+th{background:var(--th);font-size:13px;font-weight:700;padding:9px 6px;text-align:center;line-height:1.3}
+td{padding:10px 6px;text-align:center;border-top:1px solid var(--line);direction:ltr;font-size:16.5px}
+td.rd{font-weight:800;color:var(--staff);font-size:18.5px}
+tr.edge td{background:var(--hl)}
+td.neg{color:var(--bad)!important;text-decoration:underline wavy}
+.tag{display:inline-block;font-size:11px;direction:rtl;background:var(--acc);color:var(--accink);border-radius:6px;padding:0 6px;margin-inline-start:4px;vertical-align:2px}
+.row{display:flex;gap:8px;margin-top:12px}
+button{flex:1;min-height:48px;font:inherit;font-weight:700;border-radius:14px;border:1.5px solid var(--acc);background:var(--acc);color:var(--accink);cursor:pointer}
+button:active{transform:scale(.98)}
+button.ghost{background:transparent;color:var(--acc)}
+.note{font-size:12.5px;color:var(--mute);margin:12px 0 0}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hb">
+    <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="rgba(255,255,255,.16)"/><path d="M14 34h20M14 27h12M14 20h20M14 13h12" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="35" cy="14" r="3.4" fill="#ff7a59"/></svg>
+    <div><h1>ليفل المواسير</h1><p>الميول وقراءات المسطرة بين المنهلين</p></div>
+  </div>
+  <div class="hi"><span>ارتفاع الجهاز HI</span><b id="hi">—</b><small>م</small></div>
+</header>
+
+<div class="wrap">
+  <section>
+    <h2><span class="n">1</span>نقطة المرجع BM</h2>
+    <div class="grid">
+      <div><label for="bm">منسوب BM (م)</label><input id="bm" inputmode="decimal" autocomplete="off" placeholder="100.000"></div>
+      <div><label for="bs">قراءة المسطرة على BM (م)</label><input id="bs" inputmode="decimal" autocomplete="off" placeholder="1.350"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>المنهلان</h2>
+    <div class="grid">
+      <div><label for="il1">انفرت المنهل الأول (م)</label><input id="il1" inputmode="decimal" autocomplete="off" placeholder="97.500"></div>
+      <div><label for="il2">انفرت المنهل الثاني (م)</label><input id="il2" inputmode="decimal" autocomplete="off" placeholder="97.200"></div>
+      <div><label for="len">الطول بين مركزي المنهلين (م)</label><input id="len" inputmode="decimal" autocomplete="off" placeholder="60"></div>
+      <div><label for="mhd">قطر المنهل الداخلي (م)</label><input id="mhd" inputmode="decimal" autocomplete="off" value="1.2"></div>
+      <div><label for="mht">سماكة جدار المنهل (م)</label><input id="mht" inputmode="decimal" autocomplete="off" value="0.15"></div>
+      <div><label for="step">الفاصل بين القراءات (م)</label><input id="step" inputmode="decimal" autocomplete="off" value="3"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>الماسورة</h2>
+    <div class="grid">
+      <div><label for="dia">القطر (إنش)</label>
+        <select id="dia">
+          <option value="4">4″</option><option value="6">6″</option><option value="8" selected>8″</option>
+          <option value="10">10″</option><option value="12">12″</option><option value="15">15″</option>
+          <option value="18">18″</option><option value="21">21″</option><option value="24">24″</option>
+          <option value="30">30″</option><option value="36">36″</option><option value="42">42″</option><option value="48">48″</option>
+        </select></div>
+    </div>
+    <details>
+      <summary>قاع الحفر (اختياري)</summary>
+      <div class="grid" style="margin-top:6px">
+        <div><label for="wall">سماكة جدار الماسورة (مم)</label><input id="wall" inputmode="decimal" autocomplete="off" value="0"></div>
+        <div><label for="bed">سماكة فرشة الأساس (مم)</label><input id="bed" inputmode="decimal" autocomplete="off" value="0"></div>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>النتائج</h2>
+    <div id="sum"></div>
+    <div id="tbl"><p class="empty">أدخل منسوب BM وقراءة المسطرة، ثم الانفرتين والطول.</p></div>
+    <div class="row" id="acts" hidden>
+      <button id="copy" type="button">نسخ الجدول</button>
+      <button id="reset" type="button" class="ghost">مسح الكل</button>
+    </div>
+    <p class="note">الانفرت المُدخل عند مركز المنهل، والماسورة تبدأ من خارج جدار المنهل (نصف قطر المنهل + سماكة جداره من المركز) وتنتهي عند المنهل الثاني بالطريقة نفسها، والمناسيب على الميول نفسه. قراءة الليفل = HI − المنسوب المطلوب. إذا حرّكت الجهاز فأعد القراءة على BM. السرعة تقديرية بمعادلة مانينغ (n = 0.013).</p>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const IDS = ['bm','bs','il1','il2','len','step','dia','wall','bed','mhd','mht'];
+const KEY = 'level-pipe-v1';
+const D09 = '٠١٢٣٤٥٦٧٨٩';
+let lastText = '';
+
+function num(s){
+  s = String(s).trim().replace(/[٠-٩]/g, d => D09.indexOf(d)).replace(/[٫,،]/g, '.').replace(/[−–]/g, '-');
+  return s === '' ? NaN : Number(s);
+}
+const f = (v, n = 3) => v.toFixed(n);
+
+function save(){
+  try { const o = {}; IDS.forEach(i => o[i] = $(i).value); localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){}
+}
+function load(){
+  try {
+    const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (o) IDS.forEach(i => { if (o[i] != null) $(i).value = o[i]; });
+  } catch(e){}
+}
+
+function calc(){
+  save();
+  const bm = num($('bm').value), bs = num($('bs').value);
+  const il1 = num($('il1').value), il2 = num($('il2').value), L = num($('len').value);
+  let step = num($('step').value); if (!(step > 0)) step = 3;
+  const dIn = Number($('dia').value), D = dIn * 0.0254;
+  const wall = num($('wall').value) || 0, bed = num($('bed').value) || 0;
+  const mhd = num($('mhd').value) || 0, mht = num($('mht').value) || 0;
+  const off0 = mhd / 2 + mht;
+  const hi = bm + bs;
+  $('hi').textContent = isFinite(hi) ? f(hi) : '—';
+
+  const sum = $('sum'), tbl = $('tbl'), acts = $('acts');
+  sum.innerHTML = ''; lastText = '';
+  const okSlope = isFinite(il1) && isFinite(il2) && L > 0;
+  if (!okSlope){ tbl.innerHTML = '<p class="empty">أدخل منسوب الانفرتين والطول بين المنهلين لحساب الميول.</p>'; acts.hidden = true; return; }
+
+  const s = (il1 - il2) / L;
+  const Lp = L - 2 * off0;
+  const fall = il1 - il2;
+  let h = '<div class="cards">' +
+    '<div class="k main"><span>الميول</span><b>' + f(s * 100) + '</b> <small>%</small></div>' +
+    '<div class="k"><span>النسبة</span><b>' + (s !== 0 ? '1 : ' + Math.round(Math.abs(1 / s)) : '—') + '</b></div>' +
+    '<div class="k"><span>فرق الانفرت</span><b>' + f(fall) + '</b> <small>م</small></div>' +
+    '<div class="k"><span>القطر</span><b>' + dIn + '″</b> <small>' + Math.round(dIn * 25.4) + ' مم</small></div>' +
+    '<div class="k" style="grid-column:1/-1"><span>طول الماسورة الصافي (من خارج جدار م1 إلى خارج جدار م2)</span><b>' + f(Lp, 2) + '</b> <small>م</small></div>' +
+    '<div class="k"><span>قراءة انفرت م1</span><b>' + (isFinite(hi) ? f(hi - il1) : '—') + '</b></div>' +
+    '<div class="k"><span>قراءة انفرت م2</span><b>' + (isFinite(hi) ? f(hi - il2) : '—') + '</b></div></div>';
+  if (s < 0) h += '<div class="msg bad">الانفرت الثاني أعلى من الأول: الماسورة تميل عكس اتجاه الجريان.</div>';
+  else if (s === 0) h += '<div class="msg bad">الميول صفر: لا يوجد انحدار.</div>';
+  else {
+    const v = (1 / 0.013) * Math.pow(D / 4, 2 / 3) * Math.sqrt(s);
+    const cls = v < 0.6 ? 'warn' : v > 3 ? 'warn' : 'ok';
+    const t = v < 0.6 ? 'أقل من 0.6 م/ث: خطر ترسّب.' : v > 3 ? 'أعلى من 3 م/ث: خطر نحر.' : 'ضمن المدى المقبول (0.6 – 3 م/ث).';
+    h += '<div class="msg ' + cls + '">سرعة الجريان الكامل ≈ ' + f(v, 2) + ' م/ث. ' + t + '</div>';
+  }
+  sum.innerHTML = h;
+  if (!(Lp > 0)){ tbl.innerHTML = '<p class="empty">قطر المنهل وسماكة جداره أكبر من الطول بين المركزين، راجع المدخلات.</p>'; acts.hidden = true; return; }
+
+  if (!isFinite(hi)){ tbl.innerHTML = '<p class="empty">أدخل منسوب BM وقراءة المسطرة عليه للحصول على جدول القراءات.</p>'; acts.hidden = true; return; }
+  if (Lp / step > 1500){ tbl.innerHTML = '<p class="empty">عدد النقاط كبير جدًا، كبّر الفاصل.</p>'; acts.hidden = true; return; }
+
+  const pts = [];
+  for (let i = 0; i * step < Lp - 1e-9; i++) pts.push(i * step);
+  pts.push(Lp);
+  const off = (wall + bed) / 1000, showEx = off > 0;
+  let bad = 0, far = 0;
+  let rows = '', txt = 'المسافة\tالانفرت\tالقراءة' + (showEx ? '\tقاع الحفر\tقراءة القاع' : '') + '\n';
+  pts.forEach((x, i) => {
+    const inv = il1 - s * (x + off0), rd = hi - inv;
+    const ex = inv - off, rx = hi - ex;
+    const edge = i === 0 || i === pts.length - 1;
+    const tag = i === 0 ? '<span class="tag">بداية</span>' : i === pts.length - 1 ? '<span class="tag">نهاية</span>' : '';
+    if (rd < 0) bad++; if (rd > 4 || (showEx && rx > 4)) far++;
+    rows += '<tr' + (edge ? ' class="edge"' : '') + '><td>' + f(x, 2) + tag + '</td><td>' + f(inv) + '</td><td class="rd' + (rd < 0 ? ' neg' : '') + '">' + f(rd) + '</td>' +
+      (showEx ? '<td>' + f(ex) + '</td><td class="rd' + (rx < 0 ? ' neg' : '') + '">' + f(rx) + '</td>' : '') + '</tr>';
+    txt += f(x, 2) + '\t' + f(inv) + '\t' + f(rd) + (showEx ? '\t' + f(ex) + '\t' + f(rx) : '') + '\n';
+  });
+  lastText = txt;
+  let w = '';
+  if (bad) w += '<div class="msg bad">قراءة سالبة في ' + bad + ' نقطة: المنسوب أعلى من الجهاز، انقل الجهاز أو ارفعه.</div>';
+  if (far) w += '<div class="msg warn">قراءات أكبر من 4 م: قد تتجاوز طول المسطرة، فكّر في نقل الجهاز.</div>';
+  tbl.innerHTML = w + '<div class="tw"><table><thead><tr><th>المسافة من بداية الماسورة (م)</th><th>منسوب الانفرت</th><th>قراءة الليفل</th>' +
+    (showEx ? '<th>منسوب قاع الحفر</th><th>قراءة قاع الحفر</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+  acts.hidden = false;
+}
+
+$('copy').addEventListener('click', () => {
+  const b = $('copy');
+  const done = () => { b.textContent = 'تم النسخ'; setTimeout(() => b.textContent = 'نسخ الجدول', 1500); };
+  const fallback = () => {
+    const t = document.createElement('textarea'); t.value = lastText; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); done(); } catch(e){ b.textContent = 'تعذّر النسخ'; }
+    t.remove();
+  };
+  try { navigator.clipboard.writeText(lastText).then(done, fallback); } catch(e){ fallback(); }
+});
+$('reset').addEventListener('click', () => {
+  ['bm','bs','il1','il2','len','wall','bed'].forEach(i => $(i).value = '');
+  $('wall').value = '0'; $('bed').value = '0'; $('step').value = '3'; $('mhd').value = '1.2'; $('mht').value = '0.15';
+  calc();
+});
+IDS.forEach(i => $(i).addEventListener('input', calc));
+load(); calc();
+</script>
+</body>
+</html>
